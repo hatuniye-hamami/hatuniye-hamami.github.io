@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hatuniye Hamamı 3B Model</title><style>:root{--border:#ccc;--surface-1:#f6f4ef;--text-secondary:#555;--text-primary:#111}.sr-only{position:absolute;left:-9999px}body{font-family:sans-serif;margin:8px}</style></head><body><h2 class="sr-only">Hatuniye Hamamı restitüsyon 3B modeli: zeminler çizimdeki kotlarda (soğuklukta taşlık −0,88, basamak −0,66, ahşap seki −0,10; sıcak bölüm −1,10), giriş holü içeride +3,00 tavanla bitiyor, dış duvarlar cephe hizasında +6,00; ahşap galeri (restorasyon önerisi) açılıp kapatılabiliyor.</h2>
+<!DOCTYPE html><html lang="tr"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hatuniye Hamamı 3B Model</title><style>:root{--border:#ccc;--surface-1:#f6f4ef;--text-secondary:#555;--text-primary:#111}.sr-only{position:absolute;left:-9999px}body{font-family:sans-serif;margin:8px}</style></head><body><h2 class="sr-only">Hatuniye Hamamı restitüsyon 3B modeli: zeminler çizimdeki kotlarda (soğuklukta taşlık −0,88, basamak −0,66, ahşap seki −0,10; sıcak bölüm −1,10), giriş holü içeride +3,00 tavanla bitiyor, dış duvarlar cephe hizasında +6,00; 2. dönemde eklenen ahşap asma kat (galeri) gösterilip gizlenebiliyor.</h2>
 <div id="wrap" style="position:relative;width:100%;height:520px;border-radius:12px;border:0.5px solid var(--border);overflow:hidden;background:var(--surface-1)"></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;margin-top:12px;font-size:13px;color:var(--text-secondary)">
-<label style="display:flex;align-items:center;gap:8px">Halvet şeridi dam kotu<input id="hs" type="range" min="3.2" max="3.95" step="0.05" value="3.6" style="flex:1"><span id="hsv" style="min-width:52px;color:var(--text-primary)">+3,60</span></label>
+
 <label style="display:flex;align-items:center;gap:8px">Yatay kesit kotu<input id="hc" type="range" min="0.5" max="13" step="0.05" value="13" style="flex:1"><span id="hcv" style="min-width:52px;color:var(--text-primary)">kapalı</span></label>
 <label style="display:flex;align-items:center;gap:8px">Boyuna kesit<input id="vc" type="range" min="1.5" max="16" step="0.05" value="16" style="flex:1"><span id="vcv" style="min-width:52px;color:var(--text-primary)">kapalı</span></label>
-<div style="display:flex;gap:16px;align-items:center"><label style="display:flex;align-items:center;gap:6px"><input id="gl" type="checkbox">Ahşap galeri (öneri)</label><label style="display:flex;align-items:center;gap:6px"><input id="lb" type="checkbox" checked>Etiketler</label></div>
+<div style="display:flex;gap:16px;align-items:center"><label style="display:flex;align-items:center;gap:6px"><input id="gl" type="checkbox" checked>Ahşap asma kat (2. dönem)</label><label style="display:flex;align-items:center;gap:6px"><input id="lb" type="checkbox" checked>Etiketler</label></div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-<button id="b1">Dış görünüş</button><button id="b5">Kuzey giriş</button><button id="b8">Külhan tarafı</button><button id="b6">Halvet ve K3</button><button id="b10">Hol (kesit)</button><button id="b7">Soğukluk içi (kesit)</button><button id="b9">Galeri planı</button><button id="b4">Yukarıdan</button>
+<button id="b1">Dış görünüş</button><button id="b5">Kuzey giriş</button><button id="b8">Külhan tarafı</button><button id="b6">Halvet ve K3</button><button id="b10">Hol (kesit)</button><button id="b7">Soğukluk içi (kesit)</button><button id="b9">Asma kat planı</button><button id="b4">Yukarıdan</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -74,7 +74,7 @@ function surf(fn,nu,nv,mat){const pos=[],idx=[];for(let i=0;i<=nu;i++)for(let j=
 AR.forEach(a=>{const[x0,y0,x1,y1]=a.r,cx=(x0+x1)/2,cy=(y0+y1)/2,hx=(x1-x0)/2,hy=(y1-y0)/2,h=a.ap-a.sp;
  if(a.ax=='b')surf((u,v)=>{const th=u*2*Math.PI,ph=v*Math.PI/2;return new THREE.Vector3(cx+hx*Math.cos(ph)*Math.cos(th)*Math.SQRT2,a.sp+h*Math.sin(ph),-(cy+hy*Math.cos(ph)*Math.sin(th)*Math.SQRT2))},32,12,mVault);
  else surf((u,v)=>{const t=v*Math.PI;return new THREE.Vector3(x0+(x1-x0)*u,a.sp+h*Math.sin(t),-(cy-hy*Math.cos(t)))},4,16,mVault)});
-// ahsap galeri (restorasyon onerisi 31): doseme +2,00, kiris alti +1,77, kupeste +3,10; ruzgarlik (giris kosesi) uzerinde galeri yok
+// ahsap asma kat / galeri (2. donem): doseme +2,00, kiris alti +1,77, kupeste +3,10; ruzgarlik (giris kosesi) uzerinde galeri yok
 const GG=new THREE.Group();GG.visible=false;sc.add(GG);
 function box(x0,y0,z0,x1,y1,z1,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mat);m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2);GG.add(m);return m}
 {const[v0,w0,v1,w1]=GL.vo,[s0,t0,s1,t1]=GL.st;
@@ -91,16 +91,16 @@ function box(x0,y0,z0,x1,y1,z1,mat){const m=new THREE.Mesh(new THREE.BoxGeometry
  rail([v0,w0],[12.85,w0]);rail([v1,28.45],[v1,w1]);rail([v1,w1],[v0,w1]);rail([v0,w1],[v0,w0]);rail([s0,t0],[s0,t1]);rail([s0,t0],[14.705,t0]);
  const N=13,rh=GL.z/N,td=(t1-t0)/N;for(let i=0;i<N;i++)box(s0,t0+i*td,0,s1-0.01,t0+(i+1)*td,(i+1)*rh,mWood);}
 const labels=[];function lab(t,x,y,z,g){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c2=cv.getContext('2d');c2.font='500 44px sans-serif';const w=c2.measureText(t).width+36;c2.fillStyle='rgba(255,255,255,0.88)';c2.fillRect(256-w/2,14,w,68);c2.fillStyle='#2c2c2a';c2.textAlign='center';c2.textBaseline='middle';c2.fillText(t,256,49);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(5.3,1,1);s.position.set(x,y,z);s.renderOrder=9;(g||sc).add(s);labels.push(s)}
-lab("K1 soğukluk",SG.c[0],13.2,-SG.c[1]);DM.forEach(d=>lab(d.n,d.c[0],d.sp+d.hi+1.3,-d.c[1]));lab("Külhan",8.5,4.9,-4.5);lab("Giriş (kuzey)",17.6,3.4,-25.9);lab("Galeri +2,00",10.2,3.7,-25.6,GG);
+lab("K1 soğukluk",SG.c[0],13.2,-SG.c[1]);DM.forEach(d=>lab(d.n,d.c[0],d.sp+d.hi+1.3,-d.c[1]));lab("Külhan",8.5,4.9,-4.5);lab("Giriş (kuzey)",17.6,3.4,-25.9);lab("2. dönem asma kat",10.2,3.7,-25.6,GG);
 {const ar=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(18.5,0.05,-12),3,0xa32d2d,0.9,0.5);sc.add(ar);lab("K",22.2,0.6,-12)}
 const grid=new THREE.GridHelper(60,60,0xbbbbbb,0xdddddd);grid.position.set(8.5,-0.09,-17.5);grid.material.transparent=true;grid.material.opacity=0.5;sc.add(grid);
 function view(p,t){cam.position.set(p[0],p[1],p[2]);ctl.target.set(t[0],t[1],t[2]);ctl.update()}window.view=view;
-const $=id=>document.getElementById(id),hs=$('hs'),hc=$('hc'),vc=$('vc'),gl=$('gl');
-function upd(){const z=+hs.value,h=+hc.value,v=+vc.value;
+const $=id=>document.getElementById(id),hc=$('hc'),vc=$('vc'),gl=$('gl');
+function upd(){const z=3.6,h=+hc.value,v=+vc.value;
  HV.forEach(o=>{if(o.t=='s')o.m.position.y=z-0.35;else o.m.scale.z=(z-o.z0)/(o.z-o.z0)});
- $('hsv').textContent='+'+z.toFixed(2).replace('.',',');GG.visible=gl.checked;
+ GG.visible=gl.checked;GG.children.forEach(c=>{if(c.isSprite)c.visible=$('lb').checked&&(h<12.95||v<15.95)});
  cH.constant=h>=12.95?99:h;cV.constant=v>=15.95?99:v;$('hcv').textContent=h>=12.95?'kapalı':('+'+h.toFixed(2).replace('.',','));$('vcv').textContent=v>=15.95?'kapalı':('x '+v.toFixed(1).replace('.',',')+' m')}
-window.upd=upd;hs.oninput=upd;hc.oninput=upd;vc.oninput=upd;gl.onchange=upd;
+window.upd=upd;hc.oninput=upd;vc.oninput=upd;gl.onchange=upd;
 const go=(h,v,g,p,t)=>{hc.value=h;vc.value=v;if(g!==null)gl.checked=g;upd();view(p,t)};
 $('b1').onclick=()=>go(13,16,null,[38,26,10],[8.5,3,-17.5]);
 $('b5').onclick=()=>go(13,16,null,[30,9,-20],[13,4,-27]);
@@ -110,7 +110,7 @@ $('b7').onclick=()=>go(13,12.2,true,[32,7,-31],[8,3,-29.3]);
 $('b10').onclick=()=>go(13,13.9,null,[30,6,-22],[13,3,-26.5]);
 $('b9').onclick=()=>go(4.6,16,true,[10.5,30,-27.5],[10.5,0,-29.3]);
 $('b4').onclick=()=>go(13,16,null,[8.5,60,-17.4],[8.5,0,-17.5]);
-$('lb').onchange=e=>labels.forEach(s=>s.visible=e.target.checked);
+$('lb').onchange=e=>{labels.forEach(s=>s.visible=e.target.checked);upd()};
 function rs(){const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(rs).observe(wrap);rs();upd();view([38,26,10],[8.5,3,-17.5]);
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(sc,cam)})();
