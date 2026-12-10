@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hatuniye Hamamı 3B Model</title><style>:root{--border:#ccc;--surface-1:#f6f4ef;--text-secondary:#555;--text-primary:#111}.sr-only{position:absolute;left:-9999px}body{font-family:sans-serif;margin:8px}</style></head><body><h2 class="sr-only">Hatuniye Hamamı restitüsyon 3B modeli: zeminler çizimdeki kotlarda (soğuklukta taşlık −0,88, basamak −0,66, ahşap seki −0,10; sıcak bölüm −1,10), giriş holü içeride +3,00 tavanla bitiyor, dış duvarlar cephe hizasında +6,00; ahşap galeri (restorasyon önerisi) açılıp kapatılabiliyor.</h2>
+<div id="wrap" style="position:relative;width:100%;height:520px;border-radius:12px;border:0.5px solid var(--border);overflow:hidden;background:var(--surface-1)"></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;margin-top:12px;font-size:13px;color:var(--text-secondary)">
+<label style="display:flex;align-items:center;gap:8px">Halvet şeridi dam kotu<input id="hs" type="range" min="3.2" max="3.95" step="0.05" value="3.6" style="flex:1"><span id="hsv" style="min-width:52px;color:var(--text-primary)">+3,60</span></label>
+<label style="display:flex;align-items:center;gap:8px">Yatay kesit kotu<input id="hc" type="range" min="0.5" max="13" step="0.05" value="13" style="flex:1"><span id="hcv" style="min-width:52px;color:var(--text-primary)">kapalı</span></label>
+<label style="display:flex;align-items:center;gap:8px">Boyuna kesit<input id="vc" type="range" min="1.5" max="16" step="0.05" value="16" style="flex:1"><span id="vcv" style="min-width:52px;color:var(--text-primary)">kapalı</span></label>
+<div style="display:flex;gap:16px;align-items:center"><label style="display:flex;align-items:center;gap:6px"><input id="gl" type="checkbox">Ahşap galeri (öneri)</label><label style="display:flex;align-items:center;gap:6px"><input id="lb" type="checkbox" checked>Etiketler</label></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<button id="b1">Dış görünüş</button><button id="b5">Kuzey giriş</button><button id="b8">Külhan tarafı</button><button id="b6">Halvet ve K3</button><button id="b10">Hol (kesit)</button><button id="b7">Soğukluk içi (kesit)</button><button id="b9">Galeri planı</button><button id="b4">Yukarıdan</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const W=[{"z":4.6,"l":[[[3.389,1.868],[3.389,2.482],[2.912,2.482],[2.435,2.017],[2.435,5.7],[2.869,5.7],[2.869,6.215],[2.848,6.215],[2.404,6.648],[2.404,7.328],[2.986,8.247],[5.318,8.247],[5.552,8.313],[5.786,8.3],[8.182,8.3],[8.182,8.702],[9.49,8.702],[9.49,8.3],[13.788,8.3],[13.788,7.694],[14.274,7.429],[14.699,6.68],[14.699,6.086],[14.402,5.672],[10.801,5.672],[10.801,2.761],[10.582,2.761],[10.582,2.28],[7.58,2.28],[7.58,2.434],[7.111,2.434],[3.389,1.868]],[[1.674,0.85],[6.856,1.636],[11.558,1.636],[11.558,4.963],[15.139,4.963],[15.139,9.044],[1.674,9.044],[1.674,0.85]]]},{"z":3.4,"l":[[[3.149,9.524],[3.149,11.164],[6.379,11.164],[6.379,9.524],[3.149,9.524]],[[1.674,9.044],[15.139,9.044],[15.139,15.19],[14.257,15.19],[14.257,12.323],[11.058,12.323],[11.058,15.106],[10.979,15.19],[10.255,15.19],[10.255,12.329],[9.065,12.329],[9.065,11.524],[13.793,11.524],[13.793,9.103],[7.132,9.103],[7.132,11.539],[8.406,11.539],[8.406,12.337],[7.175,12.337],[7.175,15.19],[6.475,15.19],[6.37,15.095],[6.37,12.288],[3.151,12.288],[3.151,15.19],[2.346,15.19],[2.346,11.443],[2.369,11.443],[2.369,9.044],[1.674,9.044],[1.674,9.044]]]},{"z":3.4,"l":[[[2.346,15.19],[3.151,15.19],[3.151,15.45],[5.79,15.45],[6.25,15.85],[2.346,15.85],[2.346,15.19]]]},{"z":3.4,"l":[[[14.257,15.19],[15.139,15.19],[15.139,15.85],[11.28,15.85],[11.596,15.567],[14.257,15.567],[14.257,15.19]]]},{"z":3.95,"l":[[[10.255,15.19],[10.979,15.19],[10.549,15.643],[10.255,15.643],[10.255,15.19]],[[6.475,15.19],[7.175,15.19],[7.175,15.558],[6.88,15.558],[6.475,15.19]]]},{"z":3.95,"l":[[[11.28,15.85],[15.139,15.85],[15.139,21.902],[15.139,22.89],[15.139,23.9],[8.507,23.9],[8.507,23.888],[13.314,23.888],[13.32,23.888],[14.26,23.888],[14.26,23.584],[14.26,20.484],[6.829,20.484],[6.829,19.68],[14.25,19.68],[14.25,16.37],[11.056,16.37],[11.056,16.051],[11.28,15.85]],[[2.346,15.85],[6.25,15.85],[6.399,15.98],[6.399,16.247],[3.148,16.247],[3.148,19.7],[3.158,19.704],[3.158,19.7],[5.658,19.7],[6.191,19.7],[6.191,20.49],[5.658,20.49],[5.658,20.49],[3.158,20.49],[3.158,20.49],[3.146,20.49],[3.146,23.888],[7.69,23.888],[7.69,23.9],[2.346,23.9],[2.346,15.85]]]},{"z":3,"l":[[[2.346,26.91],[2.754,26.91],[2.754,27.381],[5.62,27.381],[5.62,31.045],[3.148,31.045],[3.148,33.5],[5.004,33.5],[5.004,33.672],[5.606,33.672],[5.606,32.32],[5.62,32.32],[5.62,34.472],[4.631,34.472],[4.631,34.295],[2.346,34.295],[2.346,26.91]],[[2.346,23.9],[5.62,23.9],[5.62,24.989],[2.737,24.989],[2.737,25.616],[2.346,25.616],[2.346,23.9]]]},{"z":6,"l":[[[5.62,32.32],[6.35,32.32],[6.35,33.67],[12.84,33.67],[12.84,34.472],[5.62,34.472],[5.62,32.32]],[[5.62,27.381],[6.35,27.381],[6.35,31.045],[5.62,31.045],[5.62,27.381]],[[8.507,23.9],[12.84,23.9],[12.84,24.989],[8.507,24.989],[8.507,23.9]],[[5.62,23.9],[7.69,23.9],[7.69,24.989],[5.62,24.989],[5.62,23.9]]]},{"z":6,"l":[[[12.84,23.9],[15.139,23.9],[15.139,24.989],[14.592,24.989],[13.145,24.989],[12.85,24.989],[12.84,24.989],[12.84,23.9]]]},{"z":6,"l":[[[14.592,26.281],[15.139,26.281],[15.139,27.141],[15.5,27.141],[15.5,28.47],[14.705,28.47],[14.705,28.45],[14.592,28.45],[14.592,28.151],[14.592,26.281]],[[14.592,24.989],[15.139,24.989],[15.139,25.446],[14.592,25.446],[14.592,24.989]]]},{"z":6,"l":[[[14.705,28.47],[15.5,28.47],[15.5,34.472],[12.84,34.472],[12.84,33.67],[14.705,33.67],[14.705,28.47]]]},{"z":3,"l":[[[12.85,27.728],[13.12,27.728],[13.12,28.151],[14.592,28.151],[14.592,28.45],[12.85,28.45],[12.85,27.728]],[[12.85,24.989],[13.145,24.989],[13.145,26.409],[13.692,26.409],[13.692,26.895],[12.85,26.895],[12.85,24.989]]]}];
+const S=[{"z":4.6,"l":[[[1.674,0.85],[2.435,0.966],[6.856,1.636],[6.924,1.636],[11.558,1.636],[11.558,4.963],[12.458,4.963],[15.139,4.963],[15.139,5.672],[15.139,5.905],[15.139,9.044],[1.674,9.044],[1.674,0.85]]]},{"z":3.4,"l":[[[1.674,9.044],[15.139,9.044],[15.139,15.19],[2.346,15.19],[2.346,11.443],[2.369,11.443],[2.369,10.543],[2.369,9.044],[1.674,9.044],[1.674,9.044]]]},{"z":3.4,"l":[[[2.346,15.19],[6.37,15.19],[6.37,15.85],[2.346,15.85],[2.346,15.19]]]},{"z":3.4,"l":[[[11.058,15.19],[15.139,15.19],[15.139,15.85],[11.058,15.85],[11.058,15.19]]]},{"z":3.95,"l":[[[6.37,15.19],[11.058,15.19],[11.058,15.85],[6.37,15.85],[6.37,15.19]]]},{"z":3.95,"l":[[[2.346,15.85],[15.139,15.85],[15.139,21.902],[15.139,22.89],[15.139,23.9],[2.346,23.9],[2.346,15.85]]]},{"z":3,"l":[[[2.346,23.9],[5.62,23.9],[5.62,34.472],[4.631,34.472],[4.631,34.295],[3.731,34.295],[2.346,34.295],[2.346,26.91],[2.346,26.516],[2.346,26.01],[2.346,25.616],[2.346,23.9]]]},{"z":6,"l":[[[5.62,23.9],[15.139,23.9],[15.139,25.381],[15.139,25.446],[15.139,26.281],[15.139,27.141],[15.5,27.141],[15.5,34.472],[5.62,34.472],[5.62,23.9]]]}];
+const GP=[{"l":[[[12.85,26.895],[13.12,26.895],[13.12,27.495],[13.12,27.728],[12.85,27.728],[12.85,27.128],[12.85,26.895]]],"z":3,"h":2.2},{"l":[[[13.692,26.409],[13.745,26.409],[14.592,26.409],[14.592,26.895],[13.992,26.895],[13.72,26.895],[13.692,26.895],[13.692,26.409]]],"z":3,"h":2.2},{"l":[[[14.592,25.446],[15.139,25.446],[15.139,25.681],[15.139,26.046],[15.139,26.281],[14.592,26.281],[14.592,25.809],[14.592,25.681],[14.592,25.446]]],"z":6,"h":2.4},{"l":[[[7.69,23.888],[7.907,23.888],[8.29,23.888],[8.507,23.888],[8.507,24.989],[8.29,24.989],[7.907,24.989],[7.69,24.989],[7.69,23.888]]],"z":6,"h":2.2},{"l":[[[6.191,19.7],[6.829,19.7],[6.829,20.484],[6.791,20.484],[6.191,20.484],[6.191,19.7]]],"z":3.95,"h":2.2},{"l":[[[11.058,15.106],[11.058,15.567],[11.596,15.567],[11.056,16.051],[11.056,15.643],[10.549,15.643],[11.058,15.106]]],"z":3.4,"h":2.2},{"l":[[[6.37,15.095],[6.88,15.558],[6.399,15.558],[6.399,15.98],[5.79,15.45],[6.37,15.45],[6.37,15.095]]],"z":3.4,"h":2.2},{"l":[[[8.406,11.539],[9.065,11.539],[9.065,12.329],[9.006,12.329],[8.406,12.329],[8.406,11.539]]],"z":3.4,"h":2.2}];
+const DM=[{n:"K2 ılıklık",c:[9.2,22.2],ri:1.7,tb:0.34,sp:3.46,hi:1.6,g:[[0.95,8,0.5]]},{n:"K3 sıcaklık",c:[8.727,17.64],ri:2.05,tb:0.4,sp:3.4,hi:1.96,g:[[1.45,8,0],[0.80,8,0.5]]},{n:"K4 halvet",c:[4.785,13.868],ri:1.56,tb:0.32,sp:2.52,hi:1.56,g:[[1.12,8,0.5],[0.68,8,0]]},{n:"K5 halvet",c:[12.657,13.99],ri:1.47,tb:0.32,sp:2.65,hi:1.47,g:[[0.85,8,0.5]]}];
+const AR=[{ax:"b",r:[3.136,20.484,6.59,23.798],sp:1.5,ap:3.4},{ax:"b",r:[11.56,20.484,14.2,23.798],sp:1.5,ap:3.4},{ax:"b",r:[3.158,16.237,6.191,19.66],sp:1.5,ap:3.4},{ax:"b",r:[11.264,16.35,14.25,19.7],sp:1.5,ap:3.4},{ax:"b",r:[7.115,12.337,10.315,15.557],sp:1.5,ap:3.05},{ax:"x",r:[7.132,9.103,13.793,11.554],sp:1.2,ap:2.6}];
+const HOL=[[[12.85,24.989],[15.139,24.989],[15.139,28.45],[12.85,28.45],[12.85,24.989]]];
+const SG={c:[10.53,29.32],ki:4.32,ko:4.77,sa:4.97,ai:4.32,sp:7.6,hi:2.85};
+const GL={vo:[7.482,26.789,12.913,32.907],st:[13.665,29.45,14.715,32.31],z:2.0,kb:1.77,ku:3.1};
+const wrap=document.getElementById('wrap');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.localClippingEnabled=true;wrap.appendChild(R.domElement);
+const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,1,0.1,500);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+window.sc=sc;window.cam=cam;window.ctl=ctl;
+sc.add(new THREE.HemisphereLight(0xffffff,0x8a8070,0.75));const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(30,40,20);sc.add(dl);
+const cH=new THREE.Plane(new THREE.Vector3(0,-1,0),99),cV=new THREE.Plane(new THREE.Vector3(-1,0,0),99),CP=[cH,cV];
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.9,metalness:0,clippingPlanes:CP,side:THREE.DoubleSide},o||{}));
+const mWall=M(0xcfc6b5),mNew=M(0xd9b98c),mDam=M(0xb9ae98),mDome=M(0xe9e4d8),mLead=M(0x8d959b,{roughness:0.6,metalness:0.3,flatShading:true}),mVault=M(0xf1ede4),mEye=M(0x5ec8d8,{roughness:0.2}),mFloor=M(0xa79e8e),mWin=M(0x3a3a3a),mWood=M(0x9c7a54),mWood2=M(0x7a5a38);
+const P=(x,y)=>new THREE.Vector2(x,y);
+function cont(lp,pt){let s=false;for(let i=0,j=lp.length-1;i<lp.length;j=i++){const a=lp[i],b=lp[j];if(((a[1]>pt[1])!=(b[1]>pt[1]))&&(pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0]))s=!s}return s}
+function shapes(loops,extraHoles){const d=loops.map((l,i)=>loops.filter((m,j)=>j!=i&&cont(m,l[0])).length);const out=[];
+ loops.forEach((l,i)=>{if(d[i]%2)return;const sh=new THREE.Shape(l.map(p=>P(p[0],p[1])));loops.forEach((h,k)=>{if(d[k]%2&&cont(l,h[0]))sh.holes.push(new THREE.Path(h.map(p=>P(p[0],p[1]))))});(extraHoles||[]).forEach(h=>{if(cont(l,h.c))sh.holes.push(h.p)});out.push(sh)});return out}
+function ext(shs,z0,z1,mat,par){const g=new THREE.ExtrudeGeometry(shs,{depth:z1-z0,bevelEnabled:false,curveSegments:24});const m=new THREE.Mesh(g,mat);m.rotation.x=-Math.PI/2;m.position.y=z0;(par||sc).add(m);return m}
+const HV=[];
+// zemin kotlari (restitusyon SON2 10-12 zemin plani): kulhan +0,19; sicak bolum -1,10; Oda ve Giris 3 -0,66;
+// Giris 1 -0,26, Giris 2 -0,46; sogukluk: tasilik -0,88 kesme tas, basamak ve sahanliklar -0,66, seki -0,10 ahsap, mermer sadirvan
+const FB=-1.2,mTas=M(0xbdb3a0),mMer=M(0xf2efe8),mSu=M(0x7fb8c4,{roughness:0.2});
+const SR=[[6.35,24.989],[12.85,24.989],[12.85,28.45],[14.705,28.45],[14.705,33.67],[6.35,33.67]];
+const ST=[[7.542,24.989],[8.507,24.989],[8.507,26.489],[12.603,26.489],[12.603,28.45],[12.853,28.45],[12.853,32.472],[7.542,32.472]];
+const SK=[[[6.35,32.722],[13.103,32.722],[13.103,28.45],[14.705,28.45],[14.705,33.67],[6.35,33.67]],[[6.35,27.381],[7.292,27.381],[7.292,31.045],[6.35,31.045]],[[8.507,24.989],[12.85,24.989],[12.85,26.239],[8.507,26.239]]];
+const G1=[[12.85,24.989],[15.139,24.989],[15.139,26.65],[12.85,26.65]];
+function lvl(x,y){if(y<9.044)return 0.19;if(y<23.9)return -1.10;if(x<5.62)return -0.66;if(cont(SR,[x,y]))return cont(ST,[x,y])?-0.88:-0.66;if(x>=12.85&&y<26.65)return -0.26;if(x>=12.85&&y<28.45)return -0.46;if(y<24.989)return -1.10;return -0.66}
+const SH=l=>new THREE.Shape(l.map(q=>P(q[0],q[1])));
+S.forEach((s,i)=>{if(i==7){const sh=shapes(s.l);sh.forEach(q=>q.holes.push(new THREE.Path(SR.map(p=>P(p[0],p[1])))));ext(sh,FB,-0.46,mFloor);return}
+ const z=s.z==4.6?0.19:(s.z==3?-0.66:-1.10);ext(shapes(s.l),FB,z,mFloor)});
+ext([SH(G1)],FB,-0.26,mFloor);
+{const r=SH(SR);r.holes.push(new THREE.Path(ST.map(p=>P(p[0],p[1]))));ext([r],FB,-0.66,mTas);ext([SH(ST)],FB,-0.88,mTas);
+ SK.forEach(l=>ext([SH(l)],-0.66,-0.10,mWood));
+ const o=[[11.454,29.703],[10.913,30.244],[10.147,30.244],[9.606,29.703],[9.606,28.937],[10.147,28.396],[10.913,28.396],[11.454,28.937]],n=[[11.288,29.634],[10.844,30.078],[10.216,30.078],[9.772,29.634],[9.772,29.006],[10.216,28.562],[10.844,28.562],[11.288,29.006]];
+ const so=SH(o);so.holes.push(new THREE.Path(n.map(p=>P(p[0],p[1]))));ext([so],-0.88,-0.40,mMer);ext([SH(n)],-0.88,-0.55,mSu)}
+W.forEach(w=>ext(shapes(w.l),FB,0,mWall));
+GP.forEach(g=>{const l=g.l[0];let cx=0,cy=0;l.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=l.length;cy/=l.length;const f=lvl(cx,cy);g.h=+(g.h+f).toFixed(2)});
+W.forEach(w=>{const m=ext(shapes(w.l),0,w.z,mWall);if(w.z==3.4)HV.push({m,t:'w',z0:0,z:3.4})});
+GP.forEach(g=>{const m=ext(shapes(g.l),g.h,g.z,mNew);if(g.z==3.4)HV.push({m,t:'w',z0:g.h,z:3.4})});
+ext(shapes(HOL),2.82,3.0,mWood);
+const holes=DM.map(d=>{const p=new THREE.Path();p.absarc(d.c[0],d.c[1],d.ri,0,Math.PI*2,true);return{c:d.c,p}});
+{const p=new THREE.Path();const ra=SG.ki/Math.cos(Math.PI/8);for(let i=0;i<=8;i++){const a=Math.PI/8+i*Math.PI/4;const qx=SG.c[0]+ra*Math.cos(a),qy=SG.c[1]+ra*Math.sin(a);if(i==0)p.moveTo(qx,qy);else p.lineTo(qx,qy)}holes.push({c:SG.c,p})}
+S.forEach(s=>{const m=ext(shapes(s.l,holes),s.z-0.35,s.z,mDam);if(s.z==3.4)HV.push({m,t:'s',z:3.4})});
+function lathe(pts,seg,mat,x,y,z,rot){const g=new THREE.LatheGeometry(pts,seg);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);if(rot)m.rotation.y=rot;sc.add(m);return m}
+DM.forEach(d=>{const Ro=d.ri+d.tb,H=d.hi+d.tb,pts=[];for(let i=0;i<=24;i++){const t=i/24*Math.PI/2;pts.push(P(Ro*Math.cos(t),d.sp+H*Math.sin(t)))}for(let i=24;i>=0;i--){const t=i/24*Math.PI/2;pts.push(P(Math.max(0.001,d.ri*Math.cos(t)),d.sp+d.hi*Math.sin(t)))}pts.push(P(Ro,d.sp));
+ lathe(pts,48,mDome,d.c[0],0,-d.c[1]);
+ d.g.forEach(r=>{const ro=r[0]*Ro/d.ri;for(let k=0;k<r[1];k++){const ph=2*Math.PI*(k+r[2])/r[1];const x=d.c[0]+ro*Math.sin(ph),py=d.c[1]+ro*Math.cos(ph);const y=d.sp+H*Math.sqrt(Math.max(0,1-(ro/Ro)**2));const e=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.16,12),mEye);e.position.set(x,y+0.02,-py);sc.add(e)}})});
+{const c=SG.c,o=Math.PI/8,ri=SG.ki/Math.cos(o),ro=SG.ko/Math.cos(o),rs=SG.sa/Math.cos(o);
+ lathe([P(ri,6),P(ro,6),P(ro,SG.sp-0.15),P(rs,SG.sp-0.15),P(rs,SG.sp),P(ri,SG.sp),P(ri,6)],8,mWall,c[0],0,-c[1],o);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;const w=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.95,0.08),mWin);const rr=SG.ko+0.01;w.position.set(c[0]+rr*Math.cos(a),6.75,-c[1]-rr*Math.sin(a));w.rotation.y=Math.PI/2-a;sc.add(w)}
+ const pts=[],R0=SG.ai+0.35,H=SG.hi+0.35;for(let i=0;i<=24;i++){const t=i/24*Math.PI/2;pts.push(P(Math.max(0.55,R0*Math.cos(t)),SG.sp+H*Math.sin(t)))}for(let i=24;i>=0;i--){const t=i/24*Math.PI/2;pts.push(P(Math.max(0.5,SG.ai*Math.cos(t)),SG.sp+SG.hi*Math.sin(t)))}
+ lathe(pts,16,mLead,c[0],0,-c[1]);
+ lathe([P(0.5,SG.sp+SG.hi+0.25),P(0.55,SG.sp+SG.hi+0.3),P(0.55,SG.sp+SG.hi+1.0),P(0.7,SG.sp+SG.hi+1.05),P(0.05,SG.sp+SG.hi+1.6)],8,mLead,c[0],0,-c[1],Math.PI/8);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;const w=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.4,0.04),mWin);w.position.set(c[0]+0.56*Math.cos(a),SG.sp+SG.hi+0.68,-c[1]-0.56*Math.sin(a));w.rotation.y=Math.PI/2-a;sc.add(w)}}
+function surf(fn,nu,nv,mat){const pos=[],idx=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const v=fn(i/nu,j/nv);pos.push(v.x,v.y,v.z)}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();sc.add(new THREE.Mesh(g,mat))}
+AR.forEach(a=>{const[x0,y0,x1,y1]=a.r,cx=(x0+x1)/2,cy=(y0+y1)/2,hx=(x1-x0)/2,hy=(y1-y0)/2,h=a.ap-a.sp;
+ if(a.ax=='b')surf((u,v)=>{const th=u*2*Math.PI,ph=v*Math.PI/2;return new THREE.Vector3(cx+hx*Math.cos(ph)*Math.cos(th)*Math.SQRT2,a.sp+h*Math.sin(ph),-(cy+hy*Math.cos(ph)*Math.sin(th)*Math.SQRT2))},32,12,mVault);
+ else surf((u,v)=>{const t=v*Math.PI;return new THREE.Vector3(x0+(x1-x0)*u,a.sp+h*Math.sin(t),-(cy-hy*Math.cos(t)))},4,16,mVault)});
+// ahsap galeri (restorasyon onerisi 31): doseme +2,00, kiris alti +1,77, kupeste +3,10; ruzgarlik (giris kosesi) uzerinde galeri yok
+const GG=new THREE.Group();GG.visible=false;sc.add(GG);
+function box(x0,y0,z0,x1,y1,z1,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mat);m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2);GG.add(m);return m}
+{const[v0,w0,v1,w1]=GL.vo,[s0,t0,s1,t1]=GL.st;
+ const out=[[6.35,24.989],[12.85,24.989],[12.85,w0],[v0,w0],[v0,w1],[v1,w1],[v1,28.45],[14.705,28.45],[14.705,t0],[s0,t0],[s0,t1],[14.705,t1],[14.705,33.67],[6.35,33.67]];
+ const sh=new THREE.Shape(out.map(p=>P(p[0],p[1])));
+ ext([sh],GL.kb,GL.z,mWood,GG);
+ const xs=[v0,v0+(v1-v0)/3,v0+2*(v1-v0)/3,v1],ys=[w0,w0+(w1-w0)/3,w0+2*(w1-w0)/3,w1];
+ const PT=[];xs.forEach(x=>{PT.push([x,w0],[x,w1])});[ys[1],ys[2]].forEach(y=>{PT.push([v0,y],[v1,y])});
+ PT.forEach(p=>box(p[0]-0.075,p[1]-0.075,lvl(p[0],p[1]),p[0]+0.075,p[1]+0.075,GL.kb,mWood2));
+ function rail(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),n=Math.max(1,Math.round(L/0.14));
+  const k=(x0,y0,x1,y1,z0,z1,t)=>{const mx=Math.min(x0,x1)-(dx==0?t:0),Mx=Math.max(x0,x1)+(dx==0?t:0),my=Math.min(y0,y1)-(dy==0?t:0),My=Math.max(y0,y1)+(dy==0?t:0);box(mx,my,z0,Mx,My,z1,mWood2)};
+  k(a[0],a[1],b[0],b[1],GL.ku-0.06,GL.ku,0.04);k(a[0],a[1],b[0],b[1],GL.z,GL.z+0.08,0.03);
+  for(let i=1;i<n;i++){const x=a[0]+dx*i/n,y=a[1]+dy*i/n;box(x-0.02,y-0.02,GL.z+0.08,x+0.02,y+0.02,GL.ku-0.06,mWood2)}}
+ rail([v0,w0],[12.85,w0]);rail([v1,28.45],[v1,w1]);rail([v1,w1],[v0,w1]);rail([v0,w1],[v0,w0]);rail([s0,t0],[s0,t1]);rail([s0,t0],[14.705,t0]);
+ const N=13,rh=GL.z/N,td=(t1-t0)/N;for(let i=0;i<N;i++)box(s0,t0+i*td,0,s1-0.01,t0+(i+1)*td,(i+1)*rh,mWood);}
+const labels=[];function lab(t,x,y,z,g){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c2=cv.getContext('2d');c2.font='500 44px sans-serif';const w=c2.measureText(t).width+36;c2.fillStyle='rgba(255,255,255,0.88)';c2.fillRect(256-w/2,14,w,68);c2.fillStyle='#2c2c2a';c2.textAlign='center';c2.textBaseline='middle';c2.fillText(t,256,49);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(5.3,1,1);s.position.set(x,y,z);s.renderOrder=9;(g||sc).add(s);labels.push(s)}
+lab("K1 soğukluk",SG.c[0],13.2,-SG.c[1]);DM.forEach(d=>lab(d.n,d.c[0],d.sp+d.hi+1.3,-d.c[1]));lab("Külhan",8.5,4.9,-4.5);lab("Giriş (kuzey)",17.6,3.4,-25.9);lab("Galeri +2,00",10.2,3.7,-25.6,GG);
+{const ar=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(18.5,0.05,-12),3,0xa32d2d,0.9,0.5);sc.add(ar);lab("K",22.2,0.6,-12)}
+const grid=new THREE.GridHelper(60,60,0xbbbbbb,0xdddddd);grid.position.set(8.5,-0.09,-17.5);grid.material.transparent=true;grid.material.opacity=0.5;sc.add(grid);
+function view(p,t){cam.position.set(p[0],p[1],p[2]);ctl.target.set(t[0],t[1],t[2]);ctl.update()}window.view=view;
+const $=id=>document.getElementById(id),hs=$('hs'),hc=$('hc'),vc=$('vc'),gl=$('gl');
+function upd(){const z=+hs.value,h=+hc.value,v=+vc.value;
+ HV.forEach(o=>{if(o.t=='s')o.m.position.y=z-0.35;else o.m.scale.z=(z-o.z0)/(o.z-o.z0)});
+ $('hsv').textContent='+'+z.toFixed(2).replace('.',',');GG.visible=gl.checked;
+ cH.constant=h>=12.95?99:h;cV.constant=v>=15.95?99:v;$('hcv').textContent=h>=12.95?'kapalı':('+'+h.toFixed(2).replace('.',','));$('vcv').textContent=v>=15.95?'kapalı':('x '+v.toFixed(1).replace('.',',')+' m')}
+window.upd=upd;hs.oninput=upd;hc.oninput=upd;vc.oninput=upd;gl.onchange=upd;
+const go=(h,v,g,p,t)=>{hc.value=h;vc.value=v;if(g!==null)gl.checked=g;upd();view(p,t)};
+$('b1').onclick=()=>go(13,16,null,[38,26,10],[8.5,3,-17.5]);
+$('b5').onclick=()=>go(13,16,null,[30,9,-20],[13,4,-27]);
+$('b8').onclick=()=>go(13,16,null,[26,14,14],[8.5,3,-8]);
+$('b6').onclick=()=>go(13,16,null,[22,11,-4],[8.7,3.6,-15]);
+$('b7').onclick=()=>go(13,12.2,true,[32,7,-31],[8,3,-29.3]);
+$('b10').onclick=()=>go(13,13.9,null,[30,6,-22],[13,3,-26.5]);
+$('b9').onclick=()=>go(4.6,16,true,[10.5,30,-27.5],[10.5,0,-29.3]);
+$('b4').onclick=()=>go(13,16,null,[8.5,60,-17.4],[8.5,0,-17.5]);
+$('lb').onchange=e=>labels.forEach(s=>s.visible=e.target.checked);
+function rs(){const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(rs).observe(wrap);rs();upd();view([38,26,10],[8.5,3,-17.5]);
+(function loop(){requestAnimationFrame(loop);ctl.update();R.render(sc,cam)})();
+</script>
+</body></html>
